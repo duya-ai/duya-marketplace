@@ -1,0 +1,22 @@
+{
+  "documents": [
+    "skills/duya-docx/SKILL.md"
+  ],
+  "github": [
+    "skills/duya-github/SKILL.md"
+  ],
+  "pdf": [
+    "skills/duya-pdf/SKILL.md"
+  ],
+  "presentations": [
+    "skills/duya-pptx/SKILL.md",
+    "skills/duya-pptx/scripts/publish-preview.py",
+    "ui/index.html"
+  ],
+  "spreadsheets": [
+    "skills/duya-xlsx/SKILL.md"
+  ],
+  "theme-presets": [
+    "ui/index.html"
+  ]
+}

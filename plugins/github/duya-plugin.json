@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "duya-official.github",
+  "version": "0.1.0",
+  "name": "GitHub",
+  "description": "Pull request review, CI triage, and repository workflow guidance.",
+  "assets": {
+    "skillsDir": "skills"
+  },
+  "marketplace": {
+    "publisher": "duya-official",
+    "kind": "skill-pack"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "manifest": {
+    "schemaVersion": 1,
+    "id": "duya-official.github",
+    "version": "0.1.0",
+    "name": "GitHub",
+    "description": "Pull request review, CI triage, and repository workflow guidance.",
+    "assets": {
+      "skillsDir": "skills"
+    },
+    "marketplace": {
+      "publisher": "duya-official",
+      "kind": "skill-pack"
+    }
+  },
+  "files": [
+    {
+      "path": "skills/duya-github/SKILL.md",
+      "sha256": "d2477c55839848277f5eb13e5524cbd65d1cdfdd7d3e0e8d38ac8ceb7c3e5464",
+      "bytes": 943,
+      "source": "plugins/github/skills/duya-github/SKILL.md"
+    }
+  ]
+}

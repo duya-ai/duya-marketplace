@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "manifest": {
+    "schemaVersion": 1,
+    "id": "duya-official.presentations",
+    "name": "Presentations",
+    "version": "0.4.0",
+    "description": "Slide and presentation authoring workflows with templates and checks.",
+    "assets": {
+      "skillsDir": "skills"
+    },
+    "marketplace": {
+      "publisher": "duya-official",
+      "kind": "sandbox-view"
+    },
+    "contributes": {
+      "ui": {
+        "entry": "ui/index.html",
+        "targets": [
+          "desktop",
+          "web"
+        ],
+        "trustTier": "sandbox-iframe"
+      }
+    }
+  },
+  "files": [
+    {
+      "path": "skills/duya-pptx/SKILL.md",
+      "sha256": "af6c8d03a0de3e7b1942494594612b08570b6327db7aac3a241a3705b402b03f",
+      "bytes": 2177,
+      "source": "plugins/presentations/skills/duya-pptx/SKILL.md"
+    },
+    {
+      "path": "skills/duya-pptx/scripts/publish-preview.py",
+      "sha256": "eef8add5c3a44c7bddf31aeb3fbc08b99e980c3086b92787e1535a431aca3a10",
+      "bytes": 4124,
+      "source": "plugins/presentations/skills/duya-pptx/scripts/publish-preview.py"
+    },
+    {
+      "path": "ui/index.html",
+      "sha256": "9ae7d3efb94f74c15f02e7ac609e77df32f3f938481d27ce4d8abcbe6ed450f3",
+      "bytes": 238,
+      "source": "plugins/presentations/ui/index.html"
+    }
+  ]
+}

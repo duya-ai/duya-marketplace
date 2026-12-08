@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "manifest": {
+    "schemaVersion": 1,
+    "id": "duya-official.spreadsheets",
+    "name": "Spreadsheets",
+    "version": "0.3.0",
+    "description": "Spreadsheet design, editing and validation workflows.",
+    "assets": {
+      "skillsDir": "skills"
+    },
+    "marketplace": {
+      "publisher": "duya-official",
+      "kind": "skill-pack"
+    }
+  },
+  "files": [
+    {
+      "path": "skills/duya-xlsx/SKILL.md",
+      "sha256": "adf8b5e7d19e2191cc44637e2cef67e88e7a1790d27370efb5877b0726729d34",
+      "bytes": 1297,
+      "source": "plugins/spreadsheets/skills/duya-xlsx/SKILL.md"
+    }
+  ]
+}

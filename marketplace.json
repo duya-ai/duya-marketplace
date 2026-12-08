@@ -5,54 +5,6 @@
   },
   "plugins": [
     {
-      "name": "app-builder",
-      "source": {
-        "source": "local",
-        "path": "./plugins/app-builder"
-      },
-      "policy": {
-        "installation": "available",
-        "authentication": "on_use"
-      },
-      "category": "development"
-    },
-    {
-      "name": "browser",
-      "source": {
-        "source": "local",
-        "path": "./plugins/browser"
-      },
-      "policy": {
-        "installation": "available",
-        "authentication": "on_use"
-      },
-      "category": "automation"
-    },
-    {
-      "name": "computer-use",
-      "source": {
-        "source": "local",
-        "path": "./plugins/computer-use"
-      },
-      "policy": {
-        "installation": "available",
-        "authentication": "on_use"
-      },
-      "category": "automation"
-    },
-    {
-      "name": "conductor-canvas",
-      "source": {
-        "source": "local",
-        "path": "./plugins/conductor-canvas"
-      },
-      "policy": {
-        "installation": "available",
-        "authentication": "on_use"
-      },
-      "category": "productivity"
-    },
-    {
       "name": "documents",
       "source": {
         "source": "local",
@@ -61,18 +13,6 @@
       "policy": {
         "installation": "available",
         "authentication": "on_use"
-      },
-      "category": "productivity"
-    },
-    {
-      "name": "feishu",
-      "source": {
-        "source": "local",
-        "path": "./plugins/feishu"
-      },
-      "policy": {
-        "installation": "available",
-        "authentication": "on_install"
       },
       "category": "productivity"
     },
@@ -89,30 +29,6 @@
       "category": "development"
     },
     {
-      "name": "linear-project-execution",
-      "source": {
-        "source": "local",
-        "path": "./plugins/linear-project-execution"
-      },
-      "policy": {
-        "installation": "available",
-        "authentication": "on_install"
-      },
-      "category": "development"
-    },
-    {
-      "name": "notion",
-      "source": {
-        "source": "local",
-        "path": "./plugins/notion"
-      },
-      "policy": {
-        "installation": "available",
-        "authentication": "on_install"
-      },
-      "category": "productivity"
-    },
-    {
       "name": "pdf",
       "source": {
         "source": "local",
@@ -123,18 +39,6 @@
         "authentication": "on_use"
       },
       "category": "productivity"
-    },
-    {
-      "name": "playwright",
-      "source": {
-        "source": "local",
-        "path": "./plugins/playwright"
-      },
-      "policy": {
-        "installation": "available",
-        "authentication": "on_use"
-      },
-      "category": "automation"
     },
     {
       "name": "presentations",
@@ -149,18 +53,6 @@
       "category": "productivity"
     },
     {
-      "name": "slack",
-      "source": {
-        "source": "local",
-        "path": "./plugins/slack"
-      },
-      "policy": {
-        "installation": "available",
-        "authentication": "on_install"
-      },
-      "category": "communication"
-    },
-    {
       "name": "spreadsheets",
       "source": {
         "source": "local",
@@ -171,30 +63,6 @@
         "authentication": "on_use"
       },
       "category": "productivity"
-    },
-    {
-      "name": "supabase",
-      "source": {
-        "source": "local",
-        "path": "./plugins/supabase"
-      },
-      "policy": {
-        "installation": "available",
-        "authentication": "on_install"
-      },
-      "category": "development"
-    },
-    {
-      "name": "vercel",
-      "source": {
-        "source": "local",
-        "path": "./plugins/vercel"
-      },
-      "policy": {
-        "installation": "available",
-        "authentication": "on_install"
-      },
-      "category": "development"
     }
   ]
 }

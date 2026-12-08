@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "duya-official.spreadsheets",
+  "name": "Spreadsheets",
+  "version": "0.3.0",
+  "description": "Spreadsheet design, editing and validation workflows.",
+  "assets": {
+    "skillsDir": "skills"
+  },
+  "marketplace": {
+    "publisher": "duya-official",
+    "kind": "skill-pack"
+  }
+}
