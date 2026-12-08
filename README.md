@@ -1,121 +1,58 @@
-# DUYA Marketplace
+# Duya Marketplace
 
-Official plugin marketplace for DUYA (`duya-official`), consumed by the
-Plan 455 marketplace mechanism
-(`docs/references/codex-deep-dive/17-plugin-marketplace-and-app-connector.md`).
+The [official catalog](https://github.com/duya-ai/duya-marketplace) for Duya plug-ins. A package lives at `plugins/<name>/` and can combine several capabilities. It does not move to a different directory just because it adds a panel, theme, or service.
 
-## Layout
+## Find and install
 
-```
-marketplace.json      ← catalog (plan-455 schema, see below)
-plugins/
-  <plugin>/           ← one directory per plugin (flat, including skills)
-    .duya-plugin/plugin.json
-    .app.json         ← optional app-connection declarations (see below)
-    skills/           ← optional
-    mcp/              ← optional (mcp/servers.json)
-    workflows/        ← optional
-    permissions/      ← optional (permissions/policy.json)
-scripts/
-  generate-catalog.py ← regenerates plugins/ + marketplace.json from duya sources
+On Desktop, open **Settings → Plug-ins → Marketplace**. Web can browse the same catalog, but installation is local to Desktop, TUI, and CLI. In TUI, use `/marketplace`, or use the CLI:
+
+```sh
+duya plugin marketplace list
+duya plugin marketplace show duya-official.documents
+duya plugin marketplace install duya-official.documents 0.3.0
 ```
 
-## App connections (`.app.json`)
+The [v1 index](marketplace-v1.json) contains six packages:
 
-App-connection declarations follow plan 455-open-connector-registry D3:
-one `<pluginDir>/.app.json` per plugin (codex `PluginAppFile` parity).
-Reference-style subset used by this repo:
+| Package | What it adds |
+| --- | --- |
+| [Documents](plugins/documents/) | Word editing and layout guidance |
+| [PDF](plugins/pdf/) | Extraction, editing, and verification guidance |
+| [Presentations](plugins/presentations/) | Authoring skill and a read-only preview panel on compatible clients |
+| [Spreadsheets](plugins/spreadsheets/) | Workbook design and verification guidance |
+| [GitHub](plugins/github/) | Review, CI and repository workflows using a connection you already authorize |
+| [Workbench themes](plugins/theme-presets/) | Apple-inspired, GitHub-style and Windows-inspired light/dark palettes |
 
-```json
-{
-  "apps": {
-    "figma": { "id": "figma" },
-    "slack": { "id": "slack" }
-  }
-}
+Presentation preview only reads a folder you explicitly choose. GitHub installation does not sign you in, start an MCP server, or grant repository access. The theme adds only color tokens, not scripts or permissions.
+
+The older index is retained for the five compatible package entries; it does not expose named v1 palettes.
+
+## Repository map
+
+```text
+marketplace-v1.json         Generated index consumed by current clients
+marketplace.json            Compatibility index for legacy clients
+dist/catalog/<name>/<version>.json
+                            Generated release manifest and asset hashes
+plugins/<name>/             One directory per plug-in
+  duya-plugin.json          Canonical manifest for a migrated plug-in
+  skills/  ui/  mcp/        Optional contribution directories
+  harness/  themes/         Optional contribution directories
+  providers/  assets/       Optional contribution and display directories
+  tests/                    Package-owned tests, not shipped by default
+templates/                  Runnable development starters
+scripts/                    Index generation, release checks and acceptance tests
+docs/                       Authoring, releasing and migration guides
+.github/workflows/          CI checks
 ```
 
-`id` is the connector id from the AppConnectorRegistry (the 11 builtin
-provider ids for first-party packs). The definition-style subset
-(`oauth` + `tools[]`) is reserved for plan 460 and not used here yet.
+These names are conventions, not triggers. Duya discovers entries declared in the manifest, and the Marketplace ships only reviewed files. The current installer accepts skill packs and unprivileged sandbox views; not every directory shown above is supported for public distribution.
 
-Catalog `policy.authentication: on_install` is set for plugins whose app
-connection is core to their function (the connector plugins and the
-provider packs); `design-suite` keeps `on_use` because its apps are
-optional integrations.
+## Work on a package
 
-## Office suite (hand-maintained, codex-aligned)
+- [Author a plug-in and choose contribution directories](docs/authoring.md)
+- [Start from the static workbench template](templates/workbench-ui/)
+- [Validate, package and release a version](docs/releasing.md)
+- [Migrate a legacy package without widening permissions](docs/legacy-migration.md)
 
-`documents`, `pdf`, `presentations`, and `spreadsheets` are hand-maintained
-here (the builtin sources in duya were consolidated; the marketplace copy is
-authoritative). Their office skills are the duya-adapted pipelines upgraded
-with portable capability assets from OpenAI Codex's office plugin
-implementation (`openai-primary-runtime` in the Codex plugin cache, 2026-09):
-the docx script/toolkit suite, the new-generation PDF workflow with AcroForm
-repair, the presentations writing-quality/template guidance, and the
-spreadsheets workbook-architecture/domain guidance. Codex-runtime-bound parts
-(artifact tool, container tools, ChatGPT add-in live control) are
-deliberately NOT ported.
-
-## Deduplication policy
-
-- builtin `github` / `notion` are **not** mirrored: the richer plan-313
-  packs `github` / `notion-knowledge` supersede them and carry
-  their app connections via `.app.json`.
-- `wecom` stays as the builtin plugin (credentials-based setup, no OAuth
-  connector plugin).
-
-## Catalog format
-
-`marketplace.json` follows the plan-455 reader schema
-(`electron/plugins/marketplace/manifest.ts`):
-
-```json
-{
-  "name": "duya-official",
-  "interface": { "displayName": "DUYA Official" },
-  "plugins": [
-    {
-      "name": "design-suite",
-      "source": { "source": "local", "path": "./plugins/design-suite" },
-      "policy": { "installation": "available", "authentication": "on_use" },
-      "category": "development"
-    }
-  ]
-}
-```
-
-- `source.path` is relative to this repo root and stays inside it (the duya
-  reader enforces a path-containment fence — `../` and absolute paths are
-  rejected).
-- `policy.installation`: `available` / `not_available` / `installed_by_default`.
-- Everything else (version, description, author, capabilities, permissions)
-  is read from each plugin's own `.duya-plugin/plugin.json` and on-disk
-  capability directories — disk is the single source of truth.
-
-## Adding / regenerating
-
-`scripts/generate-catalog.py` rebuilds the full catalog from the duya sources:
-
-- 7 builtin plugins from `packages/plugin-core/src/plugins/builtin/`
-  (documents, obsidian, pdf, presentations, spreadsheets, wecom, zotero)
-- every bundled skill from `packages/agent/skills/` packaged as a
-  single-skill plugin, flat under `plugins/<skill-name>/`
-- connector plugins for app providers without a dedicated plugin
-  (google, slack, microsoft365)
-
-```
-python scripts/generate-catalog.py
-```
-
-The script is idempotent (it wipes and re-copies the generated plugin
-directories); hand-edited plugins not touched by the script are preserved
-and re-registered in `marketplace.json` on the next run.
-
-## Adding a Plugin
-
-1. Create `plugins/<name>/.duya-plugin/plugin.json` (plus optional
-   `.app.json` and capability directories) — or use
-   `scripts/generate-catalog.py` for bundled content.
-2. Run `python scripts/generate-catalog.py` to re-register it in the catalog.
-3. Commit and push.
+Use `python3 scripts/generate-v1.py` to regenerate the indexes and `python3 scripts/generate-v1.py --check` to check them. Do not hand-edit the generated files or use the legacy generator to publish v1 packages.

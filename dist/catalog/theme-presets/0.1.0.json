@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "manifest": {
+    "schemaVersion": 1,
+    "id": "duya-official.theme-presets",
+    "version": "0.1.0",
+    "name": "Workbench themes",
+    "description": "Three selectable, unprivileged light and dark workbench color presets.",
+    "contributes": {
+      "ui": {
+        "entry": "ui/index.html",
+        "targets": [
+          "desktop",
+          "web"
+        ],
+        "trustTier": "sandbox-iframe"
+      }
+    },
+    "marketplace": {
+      "publisher": "duya-official",
+      "kind": "sandbox-view"
+    }
+  },
+  "files": [
+    {
+      "path": "ui/index.html",
+      "sha256": "5536a639578486dd2426d55d7d5dbd9070f7ee11955fe665cd3bf040a27c43b8",
+      "bytes": 2462,
+      "source": "plugins/theme-presets/ui/index.html"
+    }
+  ]
+}

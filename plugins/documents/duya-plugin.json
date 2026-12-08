@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "duya-official.documents",
+  "name": "Documents",
+  "version": "0.3.0",
+  "description": "Word editing, OOXML utilities and visual verification guides.",
+  "assets": {
+    "skillsDir": "skills"
+  },
+  "marketplace": {
+    "publisher": "duya-official",
+    "kind": "skill-pack"
+  }
+}

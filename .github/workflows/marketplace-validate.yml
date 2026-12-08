@@ -1,0 +1,31 @@
+name: Validate marketplace
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify generated catalog, release allowlist, and template
+        run: |
+          python3 scripts/generate-v1.py --check
+          PYTHONDONTWRITEBYTECODE=1 python3 scripts/test-marketplace-v1.py
+
+  presentations:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install offline test renderers
+        run: sudo apt-get update && sudo apt-get install -y libreoffice-impress poppler-utils
+      - name: Verify real render and revised publication
+        run: |
+          command -v libreoffice pdftoppm pdftotext
+          PYTHONDONTWRITEBYTECODE=1 python3 scripts/test-publish-pptx-preview.py

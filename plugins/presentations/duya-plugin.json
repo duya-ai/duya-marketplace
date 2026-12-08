@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "duya-official.presentations",
+  "name": "Presentations",
+  "version": "0.4.0",
+  "description": "Slide and presentation authoring workflows with templates and checks.",
+  "assets": {
+    "skillsDir": "skills"
+  },
+  "marketplace": {
+    "publisher": "duya-official",
+    "kind": "sandbox-view"
+  },
+  "contributes": {
+    "ui": {
+      "entry": "ui/index.html",
+      "targets": [
+        "desktop",
+        "web"
+      ],
+      "trustTier": "sandbox-iframe"
+    }
+  }
+}

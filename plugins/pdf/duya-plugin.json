@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "duya-official.pdf",
+  "name": "PDF",
+  "version": "0.3.0",
+  "description": "PDF rendering, extraction, form filling and verification workflows.",
+  "assets": {
+    "skillsDir": "skills"
+  },
+  "marketplace": {
+    "publisher": "duya-official",
+    "kind": "skill-pack"
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "id": "duya-official",
+  "name": "Duya Official",
+  "plugins": [
+    {
+      "id": "duya-official.documents",
+      "name": "Documents",
+      "version": "0.3.0",
+      "publisher": "duya-official",
+      "description": "Word editing, OOXML utilities and visual verification guides.",
+      "category": "productivity",
+      "contributions": [
+        "skill"
+      ],
+      "readme": "# Documents\n\nUse the DOCX skill to create or revise Word files with consistent headings, clean tables, and a final layout check.\n\n## Included\n\n- Word document editing guidance for a Coding session that has suitable local OOXML or office tools.\n- Checklists for pagination, tables, headers, references, and final review.\n\nThis is a skill pack, not a Word editor or a document viewer. Installing it does not add system tools or give the Agent access to your files.",
+      "availability": "installable",
+      "kind": "skill-pack",
+      "artifact": {
+        "path": "dist/catalog/documents/0.3.0.json",
+        "sha256": "dd699da92a2fb9a9b6c5dd6ab26f47a19259ef371f91cab88c4c96d44580aa74",
+        "bytes": 621
+      }
+    },
+    {
+      "id": "duya-official.github",
+      "name": "GitHub",
+      "version": "0.1.0",
+      "publisher": "duya-official",
+      "description": "Pull request review, CI triage, and repository workflow guidance.",
+      "category": "development",
+      "contributions": [
+        "skill"
+      ],
+      "readme": "# GitHub\n\nA Duya skill for reviewing pull requests, reading CI failures, and preparing GitHub repository updates.\n\nInstall the skill, then use it with the GitHub connector or `gh` **if it is already authorized**. This package does not sign you in, request a token, or start an MCP service.",
+      "availability": "installable",
+      "kind": "skill-pack",
+      "artifact": {
+        "path": "dist/catalog/github/0.1.0.json",
+        "sha256": "847494afa82f7c84fb297257bc60e75faaed6141c948a36e180b5c054e717c76",
+        "bytes": 619
+      }
+    },
+    {
+      "id": "duya-official.pdf",
+      "name": "PDF",
+      "version": "0.3.0",
+      "publisher": "duya-official",
+      "description": "PDF rendering, extraction, form filling and verification workflows.",
+      "category": "productivity",
+      "contributions": [
+        "skill"
+      ],
+      "readme": "# PDF\n\nUse the PDF skill to choose an appropriate reading, extraction, editing, or verification workflow for a PDF.\n\n## Included\n\n- Guidance for text extraction and checking page geometry.\n- Review steps for forms, rendering, and verifying the resulting document.\n\nThis is a skill pack. Use an already-authorized PDF tool or locally available renderer when the workflow requires one.",
+      "availability": "installable",
+      "kind": "skill-pack",
+      "artifact": {
+        "path": "dist/catalog/pdf/0.3.0.json",
+        "sha256": "60d6d2921d50d9040eb24f727163d8df0f6ffede81c00195eceb931eb71c9af8",
+        "bytes": 607
+      }
+    },
+    {
+      "id": "duya-official.presentations",
+      "name": "Presentations",
+      "version": "0.4.0",
+      "publisher": "duya-official",
+      "description": "Slide and presentation authoring workflows with templates and checks.",
+      "category": "productivity",
+      "contributions": [
+        "ui",
+        "skill"
+      ],
+      "readme": "# Presentations\n\nCreate or revise a PowerPoint deck with the PPTX skill, then open a verified visual preview without leaving the Coding workbench.\n\n## Included\n\n- **PPTX skill:** guidance for preserving slide structure, checking layout, and preparing preview images.\n- **Presentation preview panel:** read-only page navigation and revision refresh for a published preview folder.\n\n## Preview a deck\n\n1. Ask your Agent to render the PPTX and publish its preview. The rendering tools must already be available in the Agent's authorized environment.\n2. Open **Presentation preview** alongside Files and Changes.\n3. Choose the generated preview folder. Move between pages with **Previous page** and **Next page**.\n4. After a new revision is published, the panel refreshes if your host supports live folder access. With **Import snapshot**, select the folder again after each update.\n\nThe panel only reads the folder you select. It does not open the rest of your workspace, run the renderer, edit slides, or send slide images to the model.",
+      "availability": "installable",
+      "kind": "sandbox-view",
+      "artifact": {
+        "path": "dist/catalog/presentations/0.4.0.json",
+        "sha256": "5ab8af227a926daf7ae513f81c7cd0cc3f17fbcf03f675a2d8723c382db64222",
+        "bytes": 1299
+      }
+    },
+    {
+      "id": "duya-official.spreadsheets",
+      "name": "Spreadsheets",
+      "version": "0.3.0",
+      "publisher": "duya-official",
+      "description": "Spreadsheet design, editing and validation workflows.",
+      "category": "productivity",
+      "contributions": [
+        "skill"
+      ],
+      "readme": "# Spreadsheets\n\nUse the spreadsheet skill to build or review editable workbooks, with emphasis on formulas, readable structure, and reproducible checks.\n\n## Included\n\n- Guidance on table design, formulas, and workbook organization.\n- Checks for bad references, incorrect units, outliers, and presentation.\n\nThis is a skill pack only. It does not connect to Excel, install a calculation engine, or provide a spreadsheet editor.",
+      "availability": "installable",
+      "kind": "skill-pack",
+      "artifact": {
+        "path": "dist/catalog/spreadsheets/0.3.0.json",
+        "sha256": "32006f15d896751cf3c1361361a2b8d7bbb3d5d5e443048552247cba0e5fb60e",
+        "bytes": 622
+      }
+    },
+    {
+      "id": "duya-official.theme-presets",
+      "name": "Workbench themes",
+      "version": "0.1.0",
+      "publisher": "duya-official",
+      "description": "Three selectable, unprivileged light and dark workbench color presets.",
+      "contributions": [
+        "ui",
+        "theme"
+      ],
+      "readme": "# Workbench themes\n\nThree color presets in one unprivileged theme plug-in: **Apple-inspired**, **GitHub-style**, and **Windows-inspired**. Both light and dark appearances are supported.\n\nInstall and enable the plug-in. Open a workbench such as Coding and go to **Settings → Appearance → Workbench palette**. Choose a preset, or choose **Default** to restore the Duya palette. Disabling the plug-in or enabling Safe UI also restores the default colors.\n\nThese are independent interpretations, not official themes. The plug-in contains only color tokens and has no file or network permissions.",
+      "availability": "installable",
+      "kind": "sandbox-view",
+      "artifact": {
+        "path": "dist/catalog/theme-presets/0.1.0.json",
+        "sha256": "572584b60a87400a89cbee86e4271d48dafd145d45cabc7facb56cb2ec605142",
+        "bytes": 763
+      }
+    }
+  ]
+}
