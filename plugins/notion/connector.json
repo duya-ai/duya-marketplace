@@ -1,0 +1,8 @@
+{
+  "version": "0.1.0",
+  "transport": "streamable-http",
+  "url": "https://mcp.notion.com/mcp",
+  "auth": {
+    "registration": "auto"
+  }
+}

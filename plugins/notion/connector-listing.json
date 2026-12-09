@@ -1,0 +1,6 @@
+{
+  "id": "duya-official.notion",
+  "name": "Notion",
+  "description": "Connect Duya to your Notion workspace through Notion’s official OAuth-enabled MCP server.",
+  "category": "productivity"
+}

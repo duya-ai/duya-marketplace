@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "manifest": {
+    "schemaVersion": 1,
+    "id": "duya-official.github",
+    "name": "GitHub",
+    "version": "0.3.0",
+    "description": "Connect your GitHub account and use read-only repository, issue, and pull request tools.",
+    "marketplace": {
+      "publisher": "duya-official",
+      "kind": "connector"
+    },
+    "contributes": {
+      "connector": {
+        "transport": "streamable-http",
+        "url": "https://api.githubcopilot.com/mcp/",
+        "oauthOrigins": [
+          "https://github.com",
+          "https://api.github.com"
+        ],
+        "auth": {
+          "registration": "broker",
+          "clientId": "Iv23liBK49Tafsp70umv",
+          "tokenEndpoint": "https://github.com/login/oauth/access_token"
+        },
+        "scopes": [
+          "offline_access"
+        ],
+        "probe": "get_me",
+        "headers": {
+          "X-MCP-Toolsets": "all"
+        },
+        "readOnly": {
+          "headers": {
+            "X-MCP-Readonly": "true"
+          },
+          "writePolicyVersion": 3
+        },
+        "rotatingRefreshTokens": true
+      }
+    }
+  },
+  "files": []
+}

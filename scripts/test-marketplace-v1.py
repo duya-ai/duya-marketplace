@@ -19,7 +19,7 @@ class CurrentCatalog(unittest.TestCase):
         catalog = json.loads(outputs[root / "marketplace-v3.json"])
         names = {"clickup", "documents", "github", "pdf", "presentations", "spreadsheets", "theme-presets"}
         self.assertEqual({row["id"] for row in catalog["plugins"]}, {"duya-official."+name for name in names})
-        self.assertEqual({folder.name for folder in (root / "plugins").iterdir() if folder.is_dir()}, names)
+        self.assertEqual({folder.name for folder in (root / "plugins").iterdir() if folder.is_dir()}, names | {"notion"})
         self.assertTrue(all(row["availability"] == "installable" for row in catalog["plugins"]))
         legacy = json.loads((root / "marketplace.json").read_bytes())
         self.assertEqual({row["name"] for row in legacy["plugins"]}, names - {"theme-presets", "clickup"})
@@ -72,6 +72,26 @@ class CurrentCatalog(unittest.TestCase):
         self.assertEqual(package["manifest"]["contributes"], {"connector": "clickup"})
         with self.assertRaises(ValueError):
             generator.release_files(root / "plugins/clickup", {**package["manifest"], "contributes": {"connector": "github"}}, [])
+
+    def test_declarative_connectors_use_current_catalog_only(self):
+        outputs = generator.generate()
+        v4 = json.loads(outputs[root / "marketplace-v4.json"])
+        self.assertEqual(v4["schemaVersion"], 3)
+        expected = {"github": "broker", "clickup": "cimd", "notion": "auto"}
+        for row in (r for r in v4["plugins"] if r["kind"] == "connector"):
+            name = row["id"].split(".", 1)[1]
+            payload = outputs[root / row["artifact"]["path"]]
+            self.assertEqual(hashlib.sha256(payload).hexdigest(), row["artifact"]["sha256"])
+            artifact = json.loads(payload)
+            self.assertEqual(artifact["files"], [])
+            declaration = dict(artifact["manifest"]["contributes"]["connector"])
+            self.assertEqual(declaration["auth"]["registration"], expected[name])
+            self.assertNotIn("clientSecret", declaration["auth"])
+            self.assertNotIn("brokerUrl", declaration["auth"])
+            declaration["version"] = row["version"]
+            self.assertEqual(declaration, json.loads((root / "plugins" / name / "connector.json").read_bytes()))
+        v3 = json.loads(outputs[root / "marketplace-v3.json"])
+        self.assertNotIn("duya-official.notion", [item["id"] for item in v3["plugins"]])
 
     def test_theme_is_inert_and_contains_three_named_presets(self):
         folder = root / "plugins/theme-presets"

@@ -1,0 +1,28 @@
+{
+  "version": "0.3.0",
+  "transport": "streamable-http",
+  "url": "https://api.githubcopilot.com/mcp/",
+  "oauthOrigins": [
+    "https://github.com",
+    "https://api.github.com"
+  ],
+  "auth": {
+    "registration": "broker",
+    "clientId": "Iv23liBK49Tafsp70umv",
+    "tokenEndpoint": "https://github.com/login/oauth/access_token"
+  },
+  "scopes": [
+    "offline_access"
+  ],
+  "probe": "get_me",
+  "headers": {
+    "X-MCP-Toolsets": "all"
+  },
+  "readOnly": {
+    "headers": {
+      "X-MCP-Readonly": "true"
+    },
+    "writePolicyVersion": 3
+  },
+  "rotatingRefreshTokens": true
+}

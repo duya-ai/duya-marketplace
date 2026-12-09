@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "manifest": {
+    "schemaVersion": 1,
+    "id": "duya-official.notion",
+    "name": "Notion",
+    "version": "0.1.0",
+    "description": "Connect Duya to your Notion workspace through Notion’s official OAuth-enabled MCP server.",
+    "marketplace": {
+      "publisher": "duya-official",
+      "kind": "connector"
+    },
+    "contributes": {
+      "connector": {
+        "transport": "streamable-http",
+        "url": "https://mcp.notion.com/mcp",
+        "auth": {
+          "registration": "auto"
+        }
+      }
+    }
+  },
+  "files": []
+}

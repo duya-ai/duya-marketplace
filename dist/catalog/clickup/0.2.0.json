@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "manifest": {
+    "schemaVersion": 1,
+    "id": "duya-official.clickup",
+    "name": "ClickUp",
+    "version": "0.2.0",
+    "description": "Connect to ClickUp to browse workspaces, find tasks, and read documents without granting writes.",
+    "marketplace": {
+      "publisher": "duya-official",
+      "kind": "connector"
+    },
+    "contributes": {
+      "connector": {
+        "transport": "streamable-http",
+        "url": "https://mcp.clickup.com/mcp",
+        "auth": {
+          "registration": "cimd"
+        },
+        "scopes": [
+          "read"
+        ],
+        "probe": "clickup_get_user",
+        "readTools": [
+          "clickup_get_user",
+          "clickup_get_workspace_hierarchy",
+          "clickup_search",
+          "clickup_get_task",
+          "clickup_filter_tasks",
+          "clickup_get_task_comments",
+          "clickup_get_document_pages"
+        ]
+      }
+    }
+  },
+  "files": []
+}
