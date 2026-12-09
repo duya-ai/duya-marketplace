@@ -16,13 +16,13 @@ root = generator.ROOT
 class CurrentCatalog(unittest.TestCase):
     def test_canonical_manifests_and_assets_are_authoritative(self):
         outputs = generator.generate()
-        catalog = json.loads(outputs[root / "marketplace-v1.json"])
-        names = {"documents", "github", "pdf", "presentations", "spreadsheets", "theme-presets"}
+        catalog = json.loads(outputs[root / "marketplace-v3.json"])
+        names = {"clickup", "documents", "github", "pdf", "presentations", "spreadsheets", "theme-presets"}
         self.assertEqual({row["id"] for row in catalog["plugins"]}, {"duya-official."+name for name in names})
         self.assertEqual({folder.name for folder in (root / "plugins").iterdir() if folder.is_dir()}, names)
         self.assertTrue(all(row["availability"] == "installable" for row in catalog["plugins"]))
         legacy = json.loads((root / "marketplace.json").read_bytes())
-        self.assertEqual({row["name"] for row in legacy["plugins"]}, names - {"theme-presets"})
+        self.assertEqual({row["name"] for row in legacy["plugins"]}, names - {"theme-presets", "clickup"})
         for row in catalog["plugins"]:
             if row["availability"] != "installable":
                 self.assertNotIn("artifact", row)
@@ -39,6 +39,39 @@ class CurrentCatalog(unittest.TestCase):
                 raw = (root / f["source"]).read_bytes()
                 self.assertEqual(hashlib.sha256(raw).hexdigest(), f["sha256"])
                 self.assertEqual(len(raw), f["bytes"])
+
+    def test_github_connector_contains_no_skills_or_executable_payload(self):
+        outputs = generator.generate()
+        current = json.loads(outputs[root / "marketplace-v3.json"])
+        old = json.loads(outputs[root / "marketplace-v1.json"])
+        github = next(row for row in current["plugins"] if row["id"] == "duya-official.github")
+        compat = next(row for row in old["plugins"] if row["id"] == github["id"])
+        self.assertEqual(github["contributions"], ["mcp"])
+        self.assertEqual(github["kind"], "connector")
+        self.assertEqual(compat["availability"], "installable")
+        self.assertEqual(compat["version"], "0.1.0")
+        artifact = (root / compat["artifact"]["path"]).read_bytes()
+        self.assertEqual(hashlib.sha256(artifact).hexdigest(), compat["artifact"]["sha256"])
+        for entry in json.loads(artifact)["files"]:
+            self.assertEqual(hashlib.sha256((root / entry["source"]).read_bytes()).hexdigest(), entry["sha256"])
+        package = json.loads(outputs[root / github["artifact"]["path"]])
+        self.assertEqual(package["files"], [])
+        self.assertEqual(package["manifest"]["contributes"], {"connector": "github"})
+
+    def test_clickup_has_no_payload_and_cannot_impersonate_a_connector(self):
+        outputs = generator.generate()
+        current = json.loads(outputs[root / "marketplace-v3.json"])
+        old = json.loads(outputs[root / "marketplace-v1.json"])
+        clickup = next(row for row in current["plugins"] if row["id"] == "duya-official.clickup")
+        self.assertEqual(clickup["contributions"], ["mcp"])
+        self.assertEqual(clickup["kind"], "connector")
+        for compatibility in (old, json.loads(outputs[root / "marketplace-v2.json"])):
+            self.assertNotIn(clickup["id"], {row["id"] for row in compatibility["plugins"]})
+        package = json.loads(outputs[root / clickup["artifact"]["path"]])
+        self.assertEqual(package["files"], [])
+        self.assertEqual(package["manifest"]["contributes"], {"connector": "clickup"})
+        with self.assertRaises(ValueError):
+            generator.release_files(root / "plugins/clickup", {**package["manifest"], "contributes": {"connector": "github"}}, [])
 
     def test_theme_is_inert_and_contains_three_named_presets(self):
         folder = root / "plugins/theme-presets"

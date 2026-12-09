@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "manifest": {
+    "schemaVersion": 1,
+    "id": "duya-official.clickup",
+    "version": "0.1.0",
+    "name": "ClickUp",
+    "description": "Connect to ClickUp to browse workspaces, find tasks, and read documents without granting writes.",
+    "marketplace": {
+      "publisher": "duya-official",
+      "kind": "connector"
+    },
+    "contributes": {
+      "connector": "clickup"
+    }
+  },
+  "files": []
+}

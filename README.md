@@ -12,7 +12,7 @@ duya plugin marketplace show duya-official.documents
 duya plugin marketplace install duya-official.documents 0.3.0
 ```
 
-The [v1 index](marketplace-v1.json) contains six packages:
+The [current v3 index](marketplace-v3.json) contains seven packages. Earlier clients keep using the [v2 index](marketplace-v2.json) or [v1 index](marketplace-v1.json):
 
 | Package | What it adds |
 | --- | --- |
@@ -20,17 +20,20 @@ The [v1 index](marketplace-v1.json) contains six packages:
 | [PDF](plugins/pdf/) | Extraction, editing, and verification guidance |
 | [Presentations](plugins/presentations/) | Authoring skill and a read-only preview panel on compatible clients |
 | [Spreadsheets](plugins/spreadsheets/) | Workbook design and verification guidance |
-| [GitHub](plugins/github/) | Review, CI and repository workflows using a connection you already authorize |
+| [GitHub](plugins/github/) | Connect an account to use GitHub’s read-only repository, issue and PR tools |
+| [ClickUp](plugins/clickup/) | Browser sign-in and read-only task, workspace, and document tools |
 | [Workbench themes](plugins/theme-presets/) | Apple-inspired, GitHub-style and Windows-inspired light/dark palettes |
 
-Presentation preview only reads a folder you explicitly choose. GitHub installation does not sign you in, start an MCP server, or grant repository access. The theme adds only color tokens, not scripts or permissions.
+Presentation preview only reads a folder you explicitly choose. GitHub is a connector-only package; repository access requires separate GitHub authorization. The theme adds only color tokens, not scripts or permissions.
 
-The older index is retained for the five compatible package entries; it does not expose named v1 palettes.
+ClickUp requires a Desktop release with the matching host connector. It does not appear in compatibility catalogs.
 
 ## Repository map
 
 ```text
-marketplace-v1.json         Generated index consumed by current clients
+marketplace-v3.json         Generated index consumed by current clients
+marketplace-v2.json         Compatibility index before ClickUp support
+marketplace-v1.json         Compatibility index for older clients
 marketplace.json            Compatibility index for legacy clients
 dist/catalog/<name>/<version>.json
                             Generated release manifest and asset hashes

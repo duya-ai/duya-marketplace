@@ -1,10 +1,9 @@
 {
+  "clickup": [],
   "documents": [
     "skills/duya-docx/SKILL.md"
   ],
-  "github": [
-    "skills/duya-github/SKILL.md"
-  ],
+  "github": [],
   "pdf": [
     "skills/duya-pdf/SKILL.md"
   ],
