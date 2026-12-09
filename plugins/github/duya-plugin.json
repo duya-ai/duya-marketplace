@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "id": "duya-official.github",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "name": "GitHub",
-  "description": "Pull request review, CI triage, and repository workflow guidance.",
-  "assets": {
-    "skillsDir": "skills"
-  },
+  "description": "Connect your GitHub account and use read-only repository, issue, and pull request tools.",
   "marketplace": {
     "publisher": "duya-official",
-    "kind": "skill-pack"
+    "kind": "connector"
+  },
+  "contributes": {
+    "connector": "github"
   }
 }

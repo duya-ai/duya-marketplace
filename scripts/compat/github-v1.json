@@ -1,0 +1,19 @@
+{
+  "id": "duya-official.github",
+  "name": "GitHub",
+  "version": "0.1.0",
+  "publisher": "duya-official",
+  "description": "Pull request review, CI triage, and repository workflow guidance.",
+  "category": "development",
+  "contributions": [
+    "skill"
+  ],
+  "readme": "# GitHub\n\nA Duya skill for reviewing pull requests, reading CI failures, and preparing GitHub repository updates.\n\nInstall the skill, then use it with the GitHub connector or `gh` **if it is already authorized**. This package does not sign you in, request a token, or start an MCP service.",
+  "availability": "installable",
+  "kind": "skill-pack",
+  "artifact": {
+    "path": "dist/catalog/github/0.1.0.json",
+    "sha256": "847494afa82f7c84fb297257bc60e75faaed6141c948a36e180b5c054e717c76",
+    "bytes": 619
+  }
+}

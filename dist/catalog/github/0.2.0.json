@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "manifest": {
+    "schemaVersion": 1,
+    "id": "duya-official.github",
+    "version": "0.2.0",
+    "name": "GitHub",
+    "description": "Connect your GitHub account and use read-only repository, issue, and pull request tools.",
+    "marketplace": {
+      "publisher": "duya-official",
+      "kind": "connector"
+    },
+    "contributes": {
+      "connector": "github"
+    }
+  },
+  "files": []
+}

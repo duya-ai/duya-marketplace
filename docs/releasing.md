@@ -11,8 +11,8 @@
    python3 scripts/generate-v1.py --check
    ```
 
-4. Review the diff. The package release index at `dist/catalog/<name>/<version>.json` must contain the intended manifest and only the intended UTF-8 files. The searchable `marketplace-v1.json` contains the release index path and its SHA-256. The `marketplace.json` legacy index is not edited by v1 generation.
-5. Test the exact package with the matching Duya client before release. Set `DUYA_MARKETPLACE_CATALOG_FILE` to an absolute path to this checkout's `marketplace-v1.json`. Use a disposable user/profile or a dedicated test environment, not a personal installation. Confirm that the expected version installs, surfaces only its declared contributions, and disables cleanly. For a skill, check a new local session: existing sessions do not get new mounts retroactively.
+4. Review the diff. The package release index at `dist/catalog/<name>/<version>.json` must contain the intended manifest and only the intended UTF-8 files. The searchable `marketplace-v3.json` contains the release index path and its SHA-256. The generator also writes the v2 and v1 compatibility indexes and does not edit the legacy `marketplace.json`.
+5. Test the exact package with the matching Duya client before release. Set `DUYA_MARKETPLACE_CATALOG_FILE` to an absolute path to this checkout's `marketplace-v3.json`. Use a disposable user/profile or a dedicated test environment, not a personal installation. Confirm that the expected version installs, surfaces only its declared contributions, and disables cleanly. For a skill, check a new local session: existing sessions do not get new mounts retroactively.
 
 For Presentations, the offline render-and-publish check requires LibreOffice and Poppler:
 

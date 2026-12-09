@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the v1 catalog from flat canonical plugin manifests and list legacy packages for migration."""
+"""Generate the current and backwards-compatible catalogs from flat canonical plugin manifests and list legacy packages for migration."""
 import argparse
 import hashlib
 import json
@@ -8,6 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PUBLISHER = "duya-official"
+HOST_CONNECTORS = frozenset({"github", "clickup"})
 SAFE_PATH = re.compile(r"[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*")
 
 def descriptor(path: str, data: bytes):
@@ -20,6 +21,15 @@ def release_files(folder: Path, manifest: dict, allowed: list[str]):
     files = []
     skill_root = manifest.get("assets", {}).get("skillsDir")
     ui = manifest.get("contributes", {}).get("ui")
+    connector = manifest.get("contributes", {}).get("connector")
+    if manifest["marketplace"]["kind"] == "connector":
+        if (connector not in HOST_CONNECTORS or manifest["id"] != f"{PUBLISHER}.{connector}"
+                or manifest.get("contributes") != {"connector": connector}
+                or "assets" in manifest or allowed):
+            raise ValueError(f"Unsupported host connector package: {folder}")
+        return files
+    if connector:
+        raise ValueError(f"Connector contribution requires connector package kind: {folder}")
     if manifest["marketplace"]["kind"] != ("sandbox-view" if ui else "skill-pack"):
         raise ValueError(f"Marketplace kind does not match contributions: {folder}")
     declared_ui = {ui["entry"], *ui.get("assets", [])} if ui else set()
@@ -57,6 +67,8 @@ def listing_details(folder: Path, manifest: dict, legacy=False):
     contributes = manifest.get("contributes", {})
     tags = []
     if not legacy:
+        if contributes.get("connector"):
+            tags.append("mcp")
         if manifest.get("agent") or contributes.get("workerHarnesses"):
             tags.append("harness")
         if (ui := contributes.get("ui")):
@@ -132,8 +144,19 @@ def generate():
             listings.append({"id": plugin_id, "name": display_name, "version": old_manifest["version"], "publisher": PUBLISHER,
                              "description": old_manifest.get("description", display_name), **category, **listing_details(folder, old_manifest, legacy=True), "availability": "migration-required",
                              "kind": "legacy", "reason": "This legacy plugin requires a compatibility review before installation."})
+    # The URL denotes the host's connector capability cohort. The JSON schema is
+    # still version 2; older v2 clients would reject an unrecognized connector.
+    outputs[ROOT / "marketplace-v3.json"] = serialize(
+        {"schemaVersion": 2, "id": PUBLISHER, "name": "Duya Official", "plugins": listings})
+    v2_listings = [listing for listing in listings if listing["id"] != f"{PUBLISHER}.clickup"]
+    outputs[ROOT / "marketplace-v2.json"] = serialize(
+        {"schemaVersion": 2, "id": PUBLISHER, "name": "Duya Official", "plugins": v2_listings})
+    # Keep the previously published GitHub skill and its immutable artifact
+    # installable on clients that do not recognize host connectors.
+    old_github = json.loads((ROOT / "scripts/compat/github-v1.json").read_text())
+    legacy_listings = [old_github if row["id"] == old_github["id"] else row for row in v2_listings]
     outputs[ROOT / "marketplace-v1.json"] = serialize(
-        {"schemaVersion": 1, "id": PUBLISHER, "name": "Duya Official", "plugins": listings})
+        {"schemaVersion": 1, "id": PUBLISHER, "name": "Duya Official", "plugins": legacy_listings})
     return outputs
 
 def main():
@@ -147,7 +170,7 @@ def main():
         else:
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(data)
-    print("Duya Marketplace v1: catalog and portable office manifests verified")
+    print("Duya Marketplace: current and compatibility catalogs verified")
 
 if __name__ == "__main__":
     main()
