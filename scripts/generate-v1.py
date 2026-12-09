@@ -5,6 +5,7 @@ import hashlib
 import json
 import re
 from pathlib import Path
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 PUBLISHER = "duya-official"
@@ -103,6 +104,48 @@ def listing_details(folder: Path, manifest: dict, legacy=False):
     return result
 
 
+def check_connector(declaration, file):
+    def endpoint(value, origin=False):
+        if not isinstance(value, str) or len(value) > 2048:
+            return False
+        try:
+            url = urlsplit(value)
+            host = url.hostname or ""
+            return (url.scheme == "https" and not url.username and not url.password and not url.port
+                    and not url.query and not url.fragment and re.fullmatch(r"(?:[a-z0-9-]+\.)+[a-z][a-z0-9-]*", host)
+                    and not host.endswith((".localhost", ".local", ".internal", ".test", ".invalid"))
+                    and (not origin or value == f"https://{host}"))
+        except ValueError:
+            return False
+
+    auth = declaration.get("auth", {})
+    strategy = auth.get("registration") if isinstance(auth, dict) else None
+    auth_keys = {"registered": {"registration", "clientId"}, "broker": {"registration", "clientId", "tokenEndpoint"},
+                 "auto": {"registration"}, "cimd": {"registration"}, "dcr": {"registration"}}
+    if (set(declaration) - {"transport", "url", "oauthOrigins", "auth", "scopes", "probe", "headers",
+                            "readOnly", "readTools", "rotatingRefreshTokens"}
+            or declaration.get("transport") != "streamable-http" or not endpoint(declaration.get("url"))
+            or strategy not in auth_keys or set(auth) != auth_keys[strategy]):
+        raise ValueError(f"Invalid connector metadata: {file}")
+    if strategy in ("registered", "broker") and not re.fullmatch(r"[!-~]{1,256}", auth.get("clientId", "")):
+        raise ValueError(f"Invalid public OAuth client ID: {file}")
+    if strategy == "broker" and not endpoint(auth.get("tokenEndpoint")):
+        raise ValueError(f"Invalid broker upstream: {file}")
+    origins = declaration.get("oauthOrigins", [])
+    if not isinstance(origins, list) or len(origins) > 8 or not all(endpoint(value, origin=True) for value in origins):
+        raise ValueError(f"Invalid OAuth origins: {file}")
+    read_only = declaration.get("readOnly")
+    if read_only is not None and (not isinstance(read_only, dict) or set(read_only) != {"headers", "writePolicyVersion"}
+            or not read_only["headers"] or type(read_only["writePolicyVersion"]) is not int or read_only["writePolicyVersion"] < 1
+            or declaration.get("readTools")):
+        raise ValueError(f"Invalid read-only mode: {file}")
+    for headers in (declaration.get("headers", {}), (read_only or {}).get("headers", {})):
+        if not isinstance(headers, dict) or len(headers) > 12 or not all(
+                re.fullmatch(r"X-MCP-[A-Za-z0-9-]{1,60}", key) and isinstance(value, str) and re.fullmatch(r"[!-~]{1,256}", value)
+                for key, value in headers.items()):
+            raise ValueError(f"Invalid public MCP headers: {file}")
+
+
 def generate():
     legacy = json.loads((ROOT / "marketplace.json").read_bytes())
     policy = json.loads((ROOT / "scripts/release-files.json").read_bytes())
@@ -157,6 +200,39 @@ def generate():
     legacy_listings = [old_github if row["id"] == old_github["id"] else row for row in v2_listings]
     outputs[ROOT / "marketplace-v1.json"] = serialize(
         {"schemaVersion": 1, "id": PUBLISHER, "name": "Duya Official", "plugins": legacy_listings})
+    # Keep v1–v3 immutable compatibility formats. The v4 cohort consumes only
+    # authenticated catalog declarations, never loose plugin files.
+    modern = {row["id"]: row for row in listings}
+    for file in sorted(root.glob("*/connector.json")):
+        folder = file.parent
+        name = folder.name
+        plugin_id = f"{PUBLISHER}.{name}"
+        declaration = json.loads(file.read_bytes())
+        version = declaration.pop("version")
+        if (not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", name)
+                or not re.fullmatch(r"\d+\.\d+\.\d+", version) or file.is_symlink()
+                ):
+            raise ValueError(f"Invalid connector declaration: {file}")
+        check_connector(declaration, file)
+        source = modern.get(plugin_id)
+        if source is None:
+            source = json.loads((folder / "connector-listing.json").read_bytes())
+        if source["id"] != plugin_id or source.get("kind", "connector") != "connector":
+            raise ValueError(f"Invalid connector identity: {file}")
+        manifest = {"schemaVersion": 1, "id": plugin_id, "name": source["name"], "version": version,
+                    "description": source["description"], "marketplace": {"publisher": PUBLISHER, "kind": "connector"},
+                    "contributes": {"connector": declaration}}
+        artifact = serialize({"schemaVersion": 1, "manifest": manifest, "files": []})
+        relative = f"dist/catalog/{name}/{version}.json"
+        if ROOT / relative in outputs:
+            raise ValueError(f"Connector versions must not overwrite compatibility artifacts: {version}")
+        outputs[ROOT / relative] = artifact
+        row = {k: source[k] for k in ("id", "name", "description", "category") if k in source}
+        modern[plugin_id] = {**row, **listing_details(folder, manifest), "version": version,
+                            "publisher": PUBLISHER, "kind": "connector", "availability": "installable",
+                            "artifact": descriptor(relative, artifact)}
+    outputs[ROOT / "marketplace-v4.json"] = serialize({"schemaVersion": 3, "id": PUBLISHER,
+        "name": "Duya Official", "plugins": [modern[id] for id in sorted(modern)]})
     return outputs
 
 def main():
